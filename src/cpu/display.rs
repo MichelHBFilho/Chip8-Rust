@@ -11,22 +11,9 @@ impl Display {
         }
     }
 
-    // return 1 if the pixel is already on
-    pub fn on_pixel(&mut self, x: u8, y: u8) -> bool {
-        let position = (y as usize * 64 + x as usize);
-        let result = self.pixels[position];
-        self.pixels[position] = true;
-        result
-    }
-
-    pub fn off_pixel(&mut self, x: u8, y: u8) {
-        let position = (y as usize * 64 + x as usize);
-        self.pixels[position] = false;
-    }
-
     // return what was in the pixel
     pub fn toggle_pixel(&mut self, x: u8, y: u8) -> bool {
-        let position = (y as usize * 64 + x as usize);
+        let position = y as usize * 64 + x as usize;
         let result = self.pixels[position];
         self.pixels[position] = !result;
         result
@@ -47,7 +34,7 @@ impl Display {
             for &pixel in row {
                 write!(out, "{}", if pixel { "█" } else { " " }).unwrap();
             }
-            writeln!(out).unwrap();
+            write!(out, "\r\n").unwrap();
         }
 
         out.flush().unwrap();

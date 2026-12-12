@@ -7,7 +7,7 @@ fn main() {
 
     let mut cpu = CPU::new();
 
-    cpu.run("assets/ibm.ch8".to_string());
+    cpu.run("assets/snake.ch8".to_string());
 
     print!("\x1B[?25h\x1B[?7h");
 }
