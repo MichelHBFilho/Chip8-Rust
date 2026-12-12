@@ -428,7 +428,7 @@ impl CPU {
             }
 
             Instruction::Random(x, nn) => {
-                self.registers[x as usize] = (rand::thread_rng().gen_range(0..=255)) & nn;
+                self.registers[x as usize] = (rand::random_range(0..=255)) & nn;
             }
             Instruction::Display(x, y, n) => {
                 let x_pos = self.registers[x as usize] as u16;
